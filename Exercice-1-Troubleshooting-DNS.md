@@ -13,22 +13,22 @@ Le directeur se plaint de problèmes de connexion Internet ou d'accès aux servi
 
 Afin de résoudre le problème qui dérange notre réseau, je compte utiliser les outils et commandes ci-dessous :
 
-1. netstat -nlput | grep named
+### netstat -nlput | grep named ou netstat -nlput | grep 53
 
-    -Machine : Resolver et SOA.
+Machine: Resolver et SOA.
 
-    -Objectif : Vérifier que le service DNS (named) écoute bien sur le port 53 en TCP et UDP.
+Objectif : Vérifier que le service DNS (named) écoute bien sur le port 53 en TCP et UDP.
 
-    -Output attendu :
+Output attendu :
 
-      udp  0  0 0.0.0.0:53  0.0.0.0:*  PID/named
-      tcp  0  0 0.0.0.0:53  0.0.0.0:*  PID/named
+  udp  0  0 0.0.0.0:53  0.0.0.0:*  PID/named
+  tcp  0  0 0.0.0.0:53  0.0.0.0:*  PID/named
 
+Output obtenu : (à remplir)
 
-    -Output obtenu : (à remplir)
+Analyse / déduction :
 
-    -Analyse / déduction :
-2. dig
+### dig
 
     -Machine : Client Linux.
 
