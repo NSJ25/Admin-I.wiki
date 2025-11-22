@@ -1,6 +1,6 @@
 # Exercice 1 Troubleshooting DNS
 
-Nom : Nsenda Jérémie 
+Nom : Nsenda Jérémie  
 Date : Samedi 22/11/2025
 
 ## Bug Report
