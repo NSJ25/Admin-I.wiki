@@ -13,9 +13,21 @@ Le directeur se plaint de problèmes de connexion Internet ou d'accès aux servi
 
 Afin de résoudre le problème qui dérange notre réseau, je compte utiliser les outils et commandes ci-dessous :
 
-1. ip a : * Pour voir si le directeur et les serveurs ont bien des adresses ip.
-1.     jnjhn
-1kk 
+1. netstat -nlput | grep named
+
+  -Machine : Resolver et SOA.
+
+  -Objectif : Vérifier que le service DNS (named) écoute bien sur le port 53 en TCP et UDP.
+
+  -Output attendu :
+
+    udp  0  0 0.0.0.0:53  0.0.0.0:*  PID/named
+    tcp  0  0 0.0.0.0:53  0.0.0.0:*  PID/named
+
+
+  -Output obtenu : (à remplir)
+
+  -Analyse / déduction :
 
 
 
@@ -23,3 +35,5 @@ Afin de résoudre le problème qui dérange notre réseau, je compte utiliser le
 
 
 
+
+> 
