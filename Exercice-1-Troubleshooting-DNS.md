@@ -35,21 +35,37 @@ Analyse / déduction :
 Machine : Client Linux.
 
 Commandes :
+  
+  dig @192.168.0.3 www.woodytoys.lab  
+  dig @192.168.0.3 4.0.168.192.in-addr.arpa PTR
 
-  dig @<IP_Resolver> www.woodytoys.lab → tester le resolver.  
-  dig @<IP_SOA> www.woodytoys.lab → tester directement le SOA.
 
-Objectif : Localiser la machine responsable du problème.
+Objectif : Voir si le problème vient du resolveur ou soa, mais aussi voir si les zones sont bien configurées.
 
-Output attendu : Réponse contenant l’adresse IP correcte.
+Output attendu : Réponse contenant l’adresse IP correcte et le bon nom de domaine.
 
-Output obtenu : (à remplir)
+Output obtenu : 
+
+<img width="818" height="504" alt="Capture d&#39;écran 2025-11-22 131819" src="https://github.com/user-attachments/assets/1213e091-972b-403a-9437-46719d7e92b5" />
+
+<img width="909" height="510" alt="image" src="https://github.com/user-attachments/assets/f4eaedc9-2918-4748-86fa-bec4bc99939b" />
 
 Analyse / déduction :
 
-Si dig vers le SOA fonctionne, mais pas vers le resolver → problème de forwarding ou cache sur le resolver.
+dig vers le SOA fonctionne, cela confirmeque que probablement notre problème ne vient pas du soa et des fichiers de zone, ça peut être le problème de forwarding ou cache sur le resolver.
 
-Si dig vers le SOA échoue → problème côté zone ou service DNS.
+### Wireshark
+
+Machine utilisée : resolver  
+
+Output attendu : Les requêtes DNS sont envoyées et les réponses correctes sont reçues.  
+
+Output obtenu : 
+
+<img width="1921" height="1026" alt="image" src="https://github.com/user-attachments/assets/47d67555-1455-4d6e-84df-9aa512a8b5bc" />
+
+Analyse / déduction :
+  
 
 
 
