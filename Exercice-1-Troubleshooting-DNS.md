@@ -37,8 +37,8 @@ Machine : Client Linux.
 Commandes :
   
   dig @192.168.0.3 www.woodytoys.lab  
-  dig @192.168.0.3 4.0.168.192.in-addr.arpa PTR
-
+  dig @192.168.0.3 4.0.168.192.in-addr.arpa PTR  
+  dig @192.168.0.X www.google.com A
 
 Objectif : Voir si le problème vient du resolveur ou soa, mais aussi voir si les zones sont bien configurées.
 
@@ -50,9 +50,7 @@ Output obtenu :
 
 <img width="909" height="510" alt="image" src="https://github.com/user-attachments/assets/f4eaedc9-2918-4748-86fa-bec4bc99939b" />
 
-Analyse / déduction :
-
-dig vers le SOA fonctionne, cela confirmeque que probablement notre problème ne vient pas du soa et des fichiers de zone, ça peut être le problème de forwarding ou cache sur le resolver.
+Analyse / déduction : dig vers le SOA fonctionne correctement, cela confirme que probablement notre problème ne vient pas du soa et des fichiers de zone, ça peut être le problème de forwarding ou cache sur le resolver. Le resolver ne fait pas le recursion 
 
 ### Wireshark
 
