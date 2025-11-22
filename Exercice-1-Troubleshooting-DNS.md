@@ -1,9 +1,17 @@
 # Exercice 1 Troubleshooting DNS
 
-Nom : Nsenda jeremie 
+Nom : Nsenda Jérémie 
 Date : Samedi 22/11/2025
 
 ## Bug Report
-Le directeur se plaint de problèmes de connexion Internet ou d'accès aux services de l'entreprise.  A vous d'analyser la situation, de collecter les symptômes pour comprendre le problème puis de corriger les configurations.
 
-<img width="1921" height="1026" alt="Capture d&#39;écran 2025-11-22 104150" src="https://github.com/user-attachments/assets/9e734e68-002a-40cc-a186-79cdde459244" />
+Le directeur se plaint de problèmes de connexion Internet ou d'accès aux services de l'entreprise. Quand j'essaie de faire un ping vers un nom de domaine, cela ne fonctionne pas. Le ping ne fonctionne qu'avec des adresses IP. 
+<img width="784" height="269" alt="Capture d&#39;écran 2025-11-22 121905" src="https://github.com/user-attachments/assets/92abbbbb-28ec-44d9-b354-7570c1cb58f0" />
+
+
+
+
+
+
+
+
