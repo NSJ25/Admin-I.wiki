@@ -15,20 +15,40 @@ Afin de résoudre le problème qui dérange notre réseau, je compte utiliser le
 
 1. netstat -nlput | grep named
 
-  -Machine : Resolver et SOA.
+    -Machine : Resolver et SOA.
 
-  -Objectif : Vérifier que le service DNS (named) écoute bien sur le port 53 en TCP et UDP.
+    -Objectif : Vérifier que le service DNS (named) écoute bien sur le port 53 en TCP et UDP.
 
-  -Output attendu :
+    -Output attendu :
 
     udp  0  0 0.0.0.0:53  0.0.0.0:*  PID/named
     tcp  0  0 0.0.0.0:53  0.0.0.0:*  PID/named
 
 
-  -Output obtenu : (à remplir)
+    -Output obtenu : (à remplir)
 
-  -Analyse / déduction :
+    -Analyse / déduction :
+2. dig
 
+    -Machine : Client Linux.
+
+    -Commandes :
+
+    -dig @<IP_Resolver> www.woodytoys.lab → tester le resolver.
+
+    -dig @<IP_SOA> www.woodytoys.lab → tester directement le SOA.
+
+Objectif : Localiser la machine responsable du problème.
+
+Output attendu : Réponse contenant l’adresse IP correcte.
+
+Output obtenu : (à remplir)
+
+Analyse / déduction :
+
+Si dig vers le SOA fonctionne mais pas vers le resolver → problème de forwarding ou cache sur le resolver.
+
+Si dig vers le SOA échoue → problème côté zone ou service DNS.
 
 
 
