@@ -21,8 +21,8 @@ Afin de résoudre le problème qui dérange notre réseau, je compte utiliser le
 
     -Output attendu :
 
-    udp  0  0 0.0.0.0:53  0.0.0.0:*  PID/named
-    tcp  0  0 0.0.0.0:53  0.0.0.0:*  PID/named
+      udp  0  0 0.0.0.0:53  0.0.0.0:*  PID/named
+      tcp  0  0 0.0.0.0:53  0.0.0.0:*  PID/named
 
 
     -Output obtenu : (à remplir)
