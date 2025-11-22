@@ -38,7 +38,7 @@ Commandes :
   
   dig @192.168.0.3 www.woodytoys.lab  
   dig @192.168.0.3 4.0.168.192.in-addr.arpa PTR  
-  dig @192.168.0.X www.google.com A
+  dig @192.168.0.2 www.google.com A
 
 Objectif : Voir si le problème vient du resolveur ou soa, mais aussi voir si les zones sont bien configurées.
 
@@ -50,25 +50,18 @@ Output obtenu :
 
 <img width="909" height="510" alt="image" src="https://github.com/user-attachments/assets/f4eaedc9-2918-4748-86fa-bec4bc99939b" />
 
-Analyse / déduction : dig vers le SOA fonctionne correctement, cela confirme que probablement notre problème ne vient pas du soa et des fichiers de zone, ça peut être le problème de forwarding ou cache sur le resolver. Le resolver ne fait pas le recursion 
+<img width="785" height="428" alt="Capture d&#39;écran 2025-11-22 163442" src="https://github.com/user-attachments/assets/360ba2af-ee49-4634-adb1-82fbe489fa9b" />
 
-### Wireshark
+Analyse / déduction : dig vers le SOA fonctionne correctement, cela confirme que probablement notre problème ne vient pas du soa et des fichiers de zone, ça peut être le problème de forwarding ou cache sur le resolveur.  
+Le message : récursion requested but not available, veut dire que le client veut de la récursion, mais le serveur ne fait PAS de récursion.
 
-Machine utilisée : resolver  
+## Identification et description du problème
 
-Output attendu : Les requêtes DNS sont envoyées et les réponses correctes sont reçues.  
+Le problème vient du fait que le resolveur ne fait pas la récursion, ce qui n'est pas normal. Il peut y avoir plusieurs causes telles que :  
+* La récursion est désactivée
+* La politique d’accès n’autorise pas le client à utiliser la récursion : liste allow-recursion { … };
+* Les requêtes DNS ne sont pas autorisées depuis le client : liste allow-query { … }; trop restrictive.
+* Aucun serveur de renvoi (forwarder) n’est défini
+* Les forwarders configurés sont injoignables
+* Le serveur DNS n’écoute pas sur la bonne interface réseau
 
-Output obtenu : 
-
-<img width="1921" height="1026" alt="image" src="https://github.com/user-attachments/assets/47d67555-1455-4d6e-84df-9aa512a8b5bc" />
-
-Analyse / déduction :
-  
-
-
-
-
-
-
-
-> 
