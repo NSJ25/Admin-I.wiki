@@ -53,15 +53,28 @@ Output obtenu :
 <img width="785" height="428" alt="Capture d&#39;écran 2025-11-22 163442" src="https://github.com/user-attachments/assets/360ba2af-ee49-4634-adb1-82fbe489fa9b" />
 
 Analyse / déduction : dig vers le SOA fonctionne correctement, cela confirme que probablement notre problème ne vient pas du soa et des fichiers de zone, ça peut être le problème de forwarding ou cache sur le resolveur.  
-Le message : récursion requested but not available, veut dire que le client veut de la récursion, mais le serveur ne fait PAS de récursion.
-
-## Identification et description du problème
-
-Le problème vient du fait que le resolveur ne fait pas la récursion, ce qui n'est pas normal. Il peut y avoir plusieurs causes telles que :  
+Le message : récursion requested but not available, veut dire que le client veut de la récursion, mais le serveur ne fait PAS de récursion, la cause peut être:
 * La récursion est désactivée
 * La politique d’accès n’autorise pas le client à utiliser la récursion : liste allow-recursion { … };
 * Les requêtes DNS ne sont pas autorisées depuis le client : liste allow-query { … }; trop restrictive.
 * Aucun serveur de renvoi (forwarder) n’est défini
 * Les forwarders configurés sont injoignables
 * Le serveur DNS n’écoute pas sur la bonne interface réseau
+
+Pour être je vais voir dans le fichier de configuration named.conf 
+
+<img width="539" height="143" alt="image" src="https://github.com/user-attachments/assets/fbebc47f-9842-451c-9df3-8cf9334ffc56" />
+
+
+## Identification et description du problème
+
+Le problème de récursion sur le résolveur provient de la directive allow-recursion. Actuellement, elle autorise le réseau 192.168.1.0/24, alors que le réseau réel des clients est 192.168.0.0/24. En conséquence, les machines du réseau correct ne peuvent pas effectuer de requêtes récursives.
+
+Proposition de solution
+
+Afin de résoudre ce problème, le fichier de configuration du résolveur sera modifié pour indiquer le réseau correct dans la directive allow-recursion.
+
+<img width="528" height="89" alt="image" src="https://github.com/user-attachments/assets/a202e7ae-790d-43b8-bfd2-c4266761584d" />
+
+
 
