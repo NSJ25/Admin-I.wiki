@@ -76,5 +76,6 @@ Afin de résoudre ce problème, le fichier de configuration du résolveur sera m
 
 <img width="528" height="89" alt="image" src="https://github.com/user-attachments/assets/a202e7ae-790d-43b8-bfd2-c4266761584d" />
 
+<img width="926" height="512" alt="image" src="https://github.com/user-attachments/assets/f423c901-70be-4de6-9017-ec407b475a64" />
 
 
