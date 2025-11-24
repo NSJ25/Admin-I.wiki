@@ -85,15 +85,18 @@ Output obtenu :
 
 Analyse / déduction : Le serveur local (192.168.0.3) n’écoute pas sur l’IP réseau, uniquement sur 127.0.0.1. Toute requête venant de l’extérieur échoue (réseau unreachable / connection refused).
 
-Le serveur local (192.168.0.3) n’écoute pas sur l’IP réseau, uniquement sur localhost (127.0.0.1).
+# Identification et description du problème
 
-Donc toute requête venant de l’extérieur : connection refused, réseau unreachable.
+En ouvrant le fichier de configuration du résolveur, dans la directive listen-on, l’adresse IP du résolveur n’était pas présente.
 
+BIND sur le résolveur n’écoutait que sur localhost (127.0.0.1) et donc ne recevait pas les requêtes des autres machines du réseau.
 
+Cela explique pourquoi toutes les requêtes externes échouaient (connection refused) et pourquoi les zones n’étaient pas résolues correctement.
 
+# Proposition de solution
 
+Dans le fichier de configuration du résolveur (named.conf) : listen-on { 127.0.0.1; 192.168.0.2; };
 
-
-
+<img width="425" height="53" alt="image" src="https://github.com/user-attachments/assets/dcca0773-a616-417c-af06-c26a15ee344e" />
 
 <img width="731" height="332" alt="Capture d&#39;écran 2025-11-24 190635" src="https://github.com/user-attachments/assets/8f6766ff-acbc-48df-a0ac-845462ed3e2b" />
