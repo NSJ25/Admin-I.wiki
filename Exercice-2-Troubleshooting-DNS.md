@@ -54,7 +54,7 @@ Commandes :
 
 Objectif : Vérifier si le problème provient du serveur SOA ou du résolveur, et si les zones directe et inverse sont correctement configurées.
 
-Output attendu : Réponse contenant l’adresse IP correcte pour www.woodytoys.lab et le nom correct pour la zone inverse.
+Output attendu : Réponse contenant l’adresse IP correcte pour www.woodytoys.lab.
 
 Output obtenu : 
 <img width="1284" height="497" alt="image" src="https://github.com/user-attachments/assets/198232e8-36c1-4433-8e94-b19b582179c3" />
