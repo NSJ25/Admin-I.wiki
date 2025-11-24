@@ -9,8 +9,9 @@ Le directeur se plaint de problèmes de connexion Internet ou d'accès aux servi
 
 
 Cible | Résultat
-www.google.com | fonctionne
-1.1.1.1 | fonctionne
+--|--   
+www.google.com | fonctionne  
+1.1.1.1 | fonctionne  
 www.woodytoys.lab | ne fonctionne pas
 
 <img width="815" height="464" alt="image" src="https://github.com/user-attachments/assets/30d20744-30d8-485d-a22d-5819a8a4f2e2" />
