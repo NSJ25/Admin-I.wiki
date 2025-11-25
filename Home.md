@@ -1,5 +1,3 @@
-       # Accueil
-
 Bienvenue sur ce repository GitHub dédié aux cours Administration Système et Réseau 1 et OS 2.  
 
 Dans ce repository, vous trouverez tous mes travaux pratiques (TP), devoirs et tests de troubleshooting réalisés dans le cadre du cours d’Administration Système et Réseau 1.  
