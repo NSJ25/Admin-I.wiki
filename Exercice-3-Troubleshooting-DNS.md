@@ -25,8 +25,8 @@ Machine : Client Linux.
 Commandes :
   
   dig @192.168.0.3 www.woodytoys.lab  
-  dig @192.168.0.2 www.woodytoys.lab
-  dig @192.168.0.3 4.0.168.192.in-addr.arpa PTR
+  dig @192.168.0.2 www.woodytoys.lab  
+  dig @192.168.0.3 4.0.168.192.in-addr.arpa PTR  
   dig @192.168.0.2 4.0.168.192.in-addr.arpa PTR
 
 Objectif : Vérifier si le problème provient du serveur SOA ou du résolveur, et si les zones directe et inverse sont correctement configurées.
