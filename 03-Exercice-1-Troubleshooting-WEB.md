@@ -6,6 +6,39 @@ Usage des IAGs :
 ## 1. Bug Report
 L'entreprise Woodytoys vous contacte car son serveur web semble capricieux depuis la dernière maintenance, effectuée par un stagiaire.  Le serveur gère deux sites : le site www.woodytoys.lab et le site blog.woodytoys.lab.  Actuellement, l'adresse blog.woodytoys.lab affiche le site web principal au lieu du blog lui-même! . Pourriez-vous jeter un coup d'œil afin de trouver une solution au problème?
 
+1. Environnement
+
+Système d’exploitation serveurs : Ubuntu Server (version précise si connue)
+
+Système d’exploitation clients : Ubuntu Desktop (version précise si connue)
+
+Logiciel / service concerné : Apache HTTP Server (version à préciser)
+
+Clients utilisés : Lynx (ligne de commande, sans interface graphique)
+
+Contexte : Environnement de troubleshooting web, accès aux sites via HTTP
+
+2. Étapes pour reproduire
+
+Depuis une machine client Ubuntu, ouvrir un terminal.
+
+Exécuter la commande : http://www.woodytoys.lab
+
+→ La page www s’affiche correctement.
+
+Exécuter la commande : http://blog.woodytoys.lab
+
+→ La page qui s’affiche est celle de www, au lieu de la page de blog.
+
+3. Résultat observé
+
+La page affichée pour blog.woodytoys.lab est identique à celle de www.woodytoys.lab, malgré l’URL différente.
+
+4. Résultat attendu
+
+La page affichée pour blog.woodytoys.lab doit être distincte et correspondre au contenu du blog, comme configuré sur le serveur Apache.
+
+
 Il doit donc contenir les informations suivantes :
 
 Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.).
