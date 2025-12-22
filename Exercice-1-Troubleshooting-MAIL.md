@@ -5,7 +5,7 @@ Usage des IAGs :
 
 
 ## 1. Bug Report
-L'entreprise Woodytoys vous contacte car son serveur web semble capricieux depuis la dernière maintenance, effectuée par un stagiaire.  Le serveur gère deux sites : le site www.woodytoys.lab et le site blog.woodytoys.lab.  Actuellement, l'adresse blog.woodytoys.lab affiche le site web principal au lieu du blog lui-même! . Pourriez-vous jeter un coup d'œil afin de trouver une solution au problème?
+Symptôme : Les employés savent consulter leurs emails via mutt, mais n'arrivent pas à en envoyer.
 
 Il doit donc contenir les informations suivantes :
 
