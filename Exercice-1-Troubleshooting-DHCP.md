@@ -2,10 +2,10 @@
 Auteur(s) :
 Date :
 Usage des IAGs :
-Note : Si vous utilisez une IAG pour autre chose que la correction orthographique ou la formulation (ex : rédaction, aide à la résolution de problème, ...), vous devez insérer à la fin de votre rapport un compte-rendu de cet usage (ex : prompts + réponses).
+
 
 ## 1. Bug Report
-Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.
+Depuis peu, les employés et la direction de WoodyToys se plaignent de ne plus pouvoir consulter Internet.  Vous savez qu'un consultant extérieur est venu travailler sur le serveur DHCP récemment, et soupçonnez donc que le problème vient de là.  Pourrez-vous trouver l'erreur sans consulter la config DHCP ? 
 
 Il doit donc contenir les informations suivantes :
 
