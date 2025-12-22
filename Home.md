@@ -15,7 +15,7 @@ Classe / Année : 2ᵉ année Informatique
 Parcours : Bachelier en Technologies de l'informatique 
 
 ## 🗂 Table des matières
-### Administration Système et Réseau 1
+### 🖥️ Administration Système et Réseau 1
 
 TP 1 
 
@@ -23,7 +23,7 @@ TP 2
 
 TP 3 
 
-### Tests de troubleshooting
+### 🔍 Tests de troubleshooting
 1. [Exercice 1 DHCP](https://github.com/NSJ25/Admin-I/wiki/01-Exercice-1-Troubleshooting-DHCP)
 1. [Exercice 2 DHCP](https://github.com/NSJ25/Admin-I/wiki/01-Exercice-2-Troubleshooting-DHCP)
 1. [Exercice 1 DNS](https://github.com/NSJ25/Admin-I/wiki/02-Exercice-1-Troubleshooting-DNS)
@@ -35,13 +35,15 @@ TP 3
 1. [Exercice 2 MAIL](https://github.com/NSJ25/Admin-I/wiki/04-Exercice-2-Troubleshooting-MAIL)
 
 
-### Systèmes d’Exploitation 2
+### 💻 Systèmes d’Exploitation 2
 
 TP 1 
 
 TP 2 
 
 TP 3  
+
+### 📝 Devoir
 
 ## 🔧 Objectifs du repository
 
