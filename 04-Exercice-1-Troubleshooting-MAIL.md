@@ -84,7 +84,7 @@ Machine : serveur mail
 
 Commande : `tail -f /var/log/postfix.log`
 
-Output obtenu :  
+Résultat obtenu :  
 <img width="1838" height="237" alt="image" src="https://github.com/user-attachments/assets/c158254c-7b84-4e1e-a384-1905314f75a0" />
 
 ### Décryptage morceau par morceau : 
