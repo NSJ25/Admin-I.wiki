@@ -1,7 +1,8 @@
-# < Titre du travail >
-Auteur(s) : Jeremie Nsenda
+# Exercice 1 Troubleshooting MAIL
+
+Auteur(s) : Jeremie Nsenda   
 Date : 28/12/2025 
-Usage des IAGs :  
+Usage des IAGs : Oui juste pour la correction d'orthographe.   
 
 
 ## 1. Bug Report
