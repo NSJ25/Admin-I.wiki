@@ -170,8 +170,8 @@ Exemple minimal de fichier ~/.muttrc pour un utilisateur :
 
 # ~/.muttrc    
 set spoolfile=/var/mail/$USER  
-set folder=~/Mail  
-set mbox_type=mbox  
+set folder=~/Mail    
+set mbox_type=mbox    
 set record=~/Sent  
 set postponed=~/Drafts  
 set sort=threads   
