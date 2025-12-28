@@ -5,99 +5,150 @@ Usage des IAGs :
 
 
 ## 1. Bug Report
-Symptôme : Les employés savent consulter leurs emails via mutt, mais n'arrivent pas à en envoyer.
 
-Il doit donc contenir les informations suivantes :
+### Symptôme
 
-Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.).
-Les circonstances dans lesquelles le bug s'est produit (quelles étapes pour arriver au bug? Quels inputs?)
-Le bug observé : description du résultat obtenu par rapport au résultat normalement attendu.
+Les employés parviennent à consulter leurs emails via mutt, mais ne parviennent pas à en envoyer.
+Lors de l’envoi d’un message, une erreur SMTP est retournée et le message n’est pas délivré.
+ 
+### Description du système
 
+  1. Serveur mail  
+    > OS : Linux (Debian)  
+    > MTA : Postfix 3.4.13  
+  
+  1. Postes clients  
+    > OS : Linux  
+    > Client mail : mutt  
+  
+  1. Protocole utilisé  
+    > SMTP non sécurisé  
+    > Port : 25  
 
-
-
-Je commence par voir si le serveur mail pssede bien une addresse IP avec la commande ip a
-<img width="1082" height="309" alt="image" src="https://github.com/user-attachments/assets/223f134a-51a2-400f-ac30-f817029b4d25" />
-
-Je fais un ping au serveur mail pour voir s'il est accessible depuis la direction 
-<img width="820" height="246" alt="image" src="https://github.com/user-attachments/assets/d98878c7-7758-4165-b9b6-2889534fcc4a" />
-
-Je regarde si le serveur smtp tourne sur le port 25 grace a la commande netstat -nltp
-<img width="987" height="143" alt="image" src="https://github.com/user-attachments/assets/b9da0f69-3ff9-4395-8118-00737c7861e4" /
-
-Je vais cree deux utilisateur sur le post direction pour pouvoir faire l'echange mail entre les deux.
-<img width="584" height="448" alt="image" src="https://github.com/user-attachments/assets/fa6ef0bd-717f-4b12-932b-b37e1d08ac4b" />
-<img width="651" height="380" alt="image" src="https://github.com/user-attachments/assets/b7ad0b2b-59c3-4e00-bf4f-cc137d434a33" />
-
-J'essaie d'ecrire un mail a atelier depuis le post directeur  
-<img width="773" height="304" alt="image" src="https://github.com/user-attachments/assets/31a26e88-e49c-4a45-82d3-b888a4c26ece" />
-
-
-1️⃣ Ce que signifient ces erreurs
-554 5.7.1 <atelier@woodytoys.lab>: Recipient address rejected: Access denied
-
-
-Postfix ne reconnaît pas l’adresse comme un destinataire valide
-
-Même si le compte atelier existe sur la machine, il faut que Postfix considère le domaine comme “local” (dans mydestination) ou qu’il sache rediriger correctement.
-
-
-
-Hypothèse : Postfix rejette le mail car le destinataire n’est pas reconnu comme valide.
-
-Cause possible : mydestination ne contient pas le domaine woodytoys.lab
-
-Cause possible : le compte utilisateur n’existe pas localement
-
-Cause possible : firewall / restriction réseau
-
-
-
-
-
-
+---
 
 ## 2. Collecte des symptômes
-Après la description du bug vient la phase d'enquête. Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d'utiliser les bons outils !
 
-Dans ce rapport, pour chaque outil utilisé :
+### Outil 1 – ip a
 
-Nommez-le
-Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres
-Indiquez quel serait le résultat que vous obtiendriez en situation normale (= output attendu)
-Donnez l'output obtenu (screenshot ou output textuel selon les circonstances)
-Indiquez ce que vous déduisez de cet output (comparaison output attendu/output obtenu + analyse)
-Liste des outils :
-Dans le cadre de ce cours, vous devez autant que possible utiliser systématiquement :
+Machine : serveur mail
 
-Wireshark,
-netstat,
-les logs du/des services concernés
-Selon les cas, vous pourriez aussi utiliser :
+But : vérifier que le serveur possède une adresse IP valide
 
-ping,
-traceroute,
-ip a,
-dig/nslookup,
-affichage de fichiers systèmes,
-nmap, ...
-Note : Au stade actuel, vous ne devez toujours pas aller examiner les fichiers de configuration. Ce sont vos déductions qui vous indiqueront où regarder dans les configs.
+Résultat obtenu :  
+<img width="1082" height="309" alt="image" src="https://github.com/user-attachments/assets/223f134a-51a2-400f-ac30-f817029b4d25" />
+
+Le serveur dispose bien d’une adresse IP configurée.
+
+### Outil 2 – ping
+
+Machine : poste directeur
+
+But : vérifier la connectivité réseau vers le serveur mail
+
+Résultat obtenu :    
+<img width="820" height="246" alt="image" src="https://github.com/user-attachments/assets/d98878c7-7758-4165-b9b6-2889534fcc4a" />
+
+Le serveur mail répond correctement.
+
+### Outil 3 – netstat -nltp
+
+Machine : serveur mail
+
+But : vérifier si le service SMTP écoute sur le port 25
+
+Résultat obtenu :
+<img width="1024" height="143" alt="image" src="https://github.com/user-attachments/assets/a585ba36-463a-416a-87af-460bb343bebf" />
+
+Postfix écoute bien sur le port 25.
+
+
+### Outil 4 – Envoi d’un mail avec mutt
+
+Machine : poste directeur
+
+Action : envoi d’un mail vers atelier
+
+Résultat obtenu :    
+<img width="645" height="246" alt="Capture d&#39;écran 2025-12-28 101446" src="https://github.com/user-attachments/assets/b0df1afb-5544-4d9e-bbe3-a599d114daac" />
+
+`554 5.7.1 <atelier>: Recipient address rejected: Access denied`   
+Postfix ne reconnaît pas l’adresse comme un destinataire valide
+
+Déduction : le problème se situe au niveau du serveur SMTP lors de la phase de remise du message.
+
+### Outil 5 – Logs Postfix
+
+Machine : serveur mail
+
+Commande : `tail -f /var/log/postfix.log`
+
+Output obtenu :  
+<img width="1838" height="237" alt="image" src="https://github.com/user-attachments/assets/c158254c-7b84-4e1e-a384-1905314f75a0" />
+
+### Décryptage morceau par morceau : 
+
+1. `connect from unknown[192.168.0.10]`
+
+IP cliente identifiée
+
+directeur : 192.168.0.10
+
+Postfix la considère comme unknown donc hors `mynetworks`
+
+1. `NOQUEUE`
+
+Message rejeté avant d’entrer dans la file
+
+pas un problème de queue
+
+pas un problème de transport
+
+1. `RCPT`
+
+Le rejet se fait au niveau du destinataire typique d’un relay interdit
+
+---
 
 ## 3. Identification et description du problème
-Sur base de vos indices, vous devriez à présent arriver à comprendre le problème.
 
-Décrivez et expliquez, sur base d'une synthèse des indices récoltés et des conclusions que vous en avez tiré, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.
-Exemple fictif et non technique :
+### Hypothèse
 
-Mon "bug" est la disparition du chocolat de l'armoire à friandise alors qu'il y avait une tablette complète une heure plus tôt.
-J'investigue et récolte un indice : mon fils a du chocolat sur le visage
-Hypothèse : mon fils a mangé le chocolat.
-Ici, le lien entre l'indice observé et l'hypothèse est assez évident.
-Votre hypothèse devrait vous indiquer une erreur probable dans les configurations. Allez à présent vérifier dans les fichiers de configuration si elle est correcte.
+Le rejet SMTP 554 5.7.1 est causé par une mauvaise autorisation réseau. L’adresse IP cliente 192.168.0.10 n’est sûrement pas incluse dans le paramètre mynetworks, ce qui déclenche la règle reject_unauth_destination lors de la commande RCPT TO.
+
+Le serveur Postfix considère le poste directeur comme non autorisé, car son adresse IP ne fait pas partie des réseaux autorisés à relayer des emails.
+
+Le paramètre mynetworks de Postfix est mal configuré.
+
+### Vérification dans la configuration
+
+Dans /etc/postfix/main.cf, la plage réseau autorisée ne correspond pas au réseau réel des postes clients.
+
+<img width="546" height="202" alt="image" src="https://github.com/user-attachments/assets/7e328ac6-ed94-46c4-a479-388688792fed" />
+
+
+---
+
 ## 4. Proposition de solution
-Une fois le problème identifié, il faut le corriger.
 
-Expliquez les changements effectués pour rétablir l'état attendu du système.
-Validez votre résolution :
-donnez les commandes à utiliser pour prouver que le bug est résolu.
-montrer une preuve (screenshot) que c'est bien le cas
+Modification du paramètre mynetworks :  
+<img width="561" height="212" alt="image" src="https://github.com/user-attachments/assets/30dc8753-92fa-4f1d-9186-531330acb978" />
+
+Puis rechargement de la configuration : `postfix reload`
+
+### Test 1 – Envoi via mutt
+
+Depuis le poste directeur
+
+Envoi d’un mail vers root
+
+Résultat :
+<img width="911" height="489" alt="image" src="https://github.com/user-attachments/assets/89b8752f-b87c-4bc2-8277-411051e61c2f" />
+
+<img width="903" height="293" alt="image" src="https://github.com/user-attachments/assets/e5292e2d-e959-4a0d-bb2f-31dbb8ee6f0d" />
+
+<img width="1860" height="310" alt="Capture d&#39;écran 2025-12-28 113759" src="https://github.com/user-attachments/assets/1bbc5744-1b2b-491f-8e6d-c20307234015" />
+
+<img width="1917" height="1028" alt="image" src="https://github.com/user-attachments/assets/f5ffa0d5-0852-4420-a86c-6d5ad5a92988" />
+
+Le message est envoyé avec succès.
