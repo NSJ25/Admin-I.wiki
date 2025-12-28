@@ -1,7 +1,8 @@
-# < Titre du travail >
-Auteur(s) :
-Date :
-Usage des IAGs :
+# Exercice 2 Troubleshooting DHCP
+
+Auteur(s) : Jeremie Nsenda   
+Date :     
+Usage des IAGs :  Oui uniquement pour la correction d'orthographe.   
 
 ## 1. Bug Report
 
