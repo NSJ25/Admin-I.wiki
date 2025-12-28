@@ -1,7 +1,8 @@
-# < Titre du travail >
-Auteur(s) :
-Date :
-Usage des IAGs :
+# Exercice 2 Troubleshooting WEB
+
+Auteur(s) : Jeremie Nsenda  
+Date : 28/12/2025   
+Usage des IAGs : Oui uniquement pour la correction d'orthographe.
 
 ## 1. Bug Report
 L'entreprise Woodytoys vous contacte car son serveur web semble capricieux depuis la dernière maintenance, effectuée à nouveau par le même stagiaire que précédemment.  Le serveur gère toujours deux sites : le site www.woodytoys.lab et le site blog.woodytoys.lab.  
