@@ -5,15 +5,27 @@ Date : 28/12/2025
 Usage des IAGs : Oui uniquement pour la correction d'orthographe.
 
 ## 1. Bug Report
-L'entreprise Woodytoys vous contacte car son serveur web semble capricieux depuis la dernière maintenance, effectuée à nouveau par le même stagiaire que précédemment.  Le serveur gère toujours deux sites : le site www.woodytoys.lab et le site blog.woodytoys.lab.  
+
+L'entreprise Woodytoys vous contacte car son serveur web semble capricieux depuis la dernière maintenance, effectuée à nouveau par le même stagiaire que précédemment. Le serveur gère toujours deux sites : le site www.woodytoys.lab et le site blog.woodytoys.lab.  
 
 Aujourd'hui, le site http://www.woodytoys.lab refuse de s'afficher.  Par contre, la page d'accueil est bel et bien accessible via http://www.woodytoys.lab/index.html.  Le blog, quant à lui, ne semble pas touché par la même bizarrerie.  
+
+
+
+
+
+
+
 
 Il doit donc contenir les informations suivantes :
 
 Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.).
 Les circonstances dans lesquelles le bug s'est produit (quelles étapes pour arriver au bug? Quels inputs?)
 Le bug observé : description du résultat obtenu par rapport au résultat normalement attendu.
+
+
+---
+
 ## 2. Collecte des symptômes
 Après la description du bug vient la phase d'enquête. Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d'utiliser les bons outils !
 
