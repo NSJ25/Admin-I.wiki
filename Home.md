@@ -1,6 +1,6 @@
  # 📚 Cours Administration Système et Réseau 1 & Systèmes d’Exploitation 2
 
-Bienvenue sur mon repository GitHub dédié aux cours Administration Système et Réseau 1 (ASR1) et Systèmes d’Exploitation 2 (OS2).
+Bienvenue sur mon repository GitHub dédié aux cours Administration Système et Réseau 1 (ADMIN1) et Systèmes d’Exploitation 2 (OS2).
 
 Ici, vous trouverez tous mes travaux pratiques (TP), devoirs, tests de troubleshooting et exercices réalisés dans le cadre de ces cours. Ce dépôt centralise l’ensemble des contenus pour garder une trace complète et organisée de mon apprentissage.
 
