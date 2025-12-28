@@ -1,7 +1,7 @@
 # < Titre du travail >
-Auteur(s) :
-Date :
-Usage des IAGs :
+Auteur(s) : Jeremie Nsenda   
+Date :   
+Usage des IAGs : Oui uniquement pour la correction d'orthographe.
 
 
 ## 1. Bug Report
