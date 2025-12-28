@@ -1,6 +1,6 @@
 # < Titre du travail >
-Auteur(s) :  
-Date :  
+Auteur(s) : Jeremie Nsenda
+Date : 28/12/2025 
 Usage des IAGs :  
 
 
@@ -35,7 +35,7 @@ Machine : serveur mail
 
 But : vérifier que le serveur possède une adresse IP valide
 
-Résultat obtenu :  
+Résultat obtenu :    
 <img width="1082" height="309" alt="image" src="https://github.com/user-attachments/assets/223f134a-51a2-400f-ac30-f817029b4d25" />
 
 Le serveur dispose bien d’une adresse IP configurée.
@@ -46,7 +46,7 @@ Machine : poste directeur
 
 But : vérifier la connectivité réseau vers le serveur mail
 
-Résultat obtenu :    
+Résultat obtenu :  
 <img width="820" height="246" alt="image" src="https://github.com/user-attachments/assets/d98878c7-7758-4165-b9b6-2889534fcc4a" />
 
 Le serveur mail répond correctement.
@@ -57,7 +57,7 @@ Machine : serveur mail
 
 But : vérifier si le service SMTP écoute sur le port 25
 
-Résultat obtenu :
+Résultat obtenu :  
 <img width="1024" height="143" alt="image" src="https://github.com/user-attachments/assets/a585ba36-463a-416a-87af-460bb343bebf" />
 
 Postfix écoute bien sur le port 25.
@@ -69,7 +69,7 @@ Machine : poste directeur
 
 Action : envoi d’un mail vers atelier
 
-Résultat obtenu :    
+Résultat obtenu :      
 <img width="645" height="246" alt="Capture d&#39;écran 2025-12-28 101446" src="https://github.com/user-attachments/assets/b0df1afb-5544-4d9e-bbe3-a599d114daac" />
 
 `554 5.7.1 <atelier>: Recipient address rejected: Access denied`   
@@ -88,25 +88,14 @@ Output obtenu :
 
 ### Décryptage morceau par morceau : 
 
-1. `connect from unknown[192.168.0.10]`
-
-IP cliente identifiée
-
-directeur : 192.168.0.10
-
-Postfix la considère comme unknown donc hors `mynetworks`
-
-1. `NOQUEUE`
-
-Message rejeté avant d’entrer dans la file
-
-pas un problème de queue
-
-pas un problème de transport
-
-1. `RCPT`
-
-Le rejet se fait au niveau du destinataire typique d’un relay interdit
+  1. `connect from unknown[192.168.0.10]`  
+    > IP cliente identifiée    
+    > directeur : 192.168.0.10  
+    > Postfix la considère comme unknown donc hors `mynetworks`   
+  1. `NOQUEUE`  
+    > Message rejeté avant d’entrer dans la file, pas un problème de queue et pas un problème de transport.  
+  1. `RCPT`  
+    > Le rejet se fait au niveau du destinataire typique d’un relay interdit  
 
 ---
 
@@ -142,7 +131,7 @@ Depuis le poste directeur
 
 Envoi d’un mail vers root
 
-Résultat :
+Résultat :   
 <img width="911" height="489" alt="image" src="https://github.com/user-attachments/assets/89b8752f-b87c-4bc2-8277-411051e61c2f" />
 
 <img width="903" height="293" alt="image" src="https://github.com/user-attachments/assets/e5292e2d-e959-4a0d-bb2f-31dbb8ee6f0d" />
