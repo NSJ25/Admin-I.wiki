@@ -2,7 +2,7 @@
 
 Auteur(s) : Jeremie Nsenda   
 Date : 28/12/2025    
-Usage des IAGs : Oui juste pour la correction d'orthographe.   
+Usage des IAGs : Oui uniquement pour la correction d'orthographe.  
 
 
 ## 1. Bug Report
