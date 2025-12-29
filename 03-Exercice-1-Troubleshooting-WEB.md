@@ -63,6 +63,8 @@ Résultat attendu : Réponses ICMP provenant du serveur web.
 Résultat obtenu :             
 <img width="847" height="223" alt="image" src="https://github.com/user-attachments/assets/3f2b5290-5e48-4768-bb0c-23ba37da1456" />
 
+Les réponses ICMP sont bien reçues depuis l’adresse IP du serveur web.
+
 ### Outil 3 : `netstat -nltp`
 
 Machine : serveur web www
