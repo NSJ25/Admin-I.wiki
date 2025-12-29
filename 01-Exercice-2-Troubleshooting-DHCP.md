@@ -1,7 +1,7 @@
 # Exercice 2 Troubleshooting DHCP
 
 Auteur(s) : Jeremie Nsenda   
-Date :     
+Date : 09/11/2025     
 Usage des IAGs :  Oui uniquement pour la correction d'orthographe.   
 
 ## 1. Bug Report
