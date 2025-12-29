@@ -178,6 +178,8 @@ Corriger l’enregistrement A de www.woodytoys.lab pour qu’il pointe vers 192.
 
 Recharger la configuration DNS
 
+<img width="1621" height="731" alt="image" src="https://github.com/user-attachments/assets/81f4fe49-622f-4ca0-b9fb-828aac9dfe87" />
+
 ### Apache
 
 Modifier la directive Listen afin qu’Apache écoute sur 0.0.0.0:80
