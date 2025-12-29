@@ -129,7 +129,7 @@ Machine : Sur un poste client
 
 Objectif : Vérifier que le client applique le suffixe DNS 
 
-Résultat obtenu :
+Résultat obtenu :   
 <img width="455" height="67" alt="image" src="https://github.com/user-attachments/assets/3d298bfa-744f-4fc3-83da-07856d3795a6" />
 
 Ça confirme exactement ce qu’on suspectait : le client utilise actuellement woodytoys.tab comme suffixe DNS.
