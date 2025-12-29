@@ -10,11 +10,11 @@ Les employés se plaignent de ne pas savoir consulter leurs mails via mutt.
 ### Description du système
 
   1. Serveur mail  
-    > OS : Linux (Debian)  
+    > OS : Linux (Ubuntu)  
     > MTA : Postfix 3.4.13  
   
   1. Postes clients  
-    > OS : Linux  
+    > OS : Linux (Ubuntu)  
     > Client mail : mutt  
   
   1. Protocole utilisé  
@@ -23,11 +23,9 @@ Les employés se plaignent de ne pas savoir consulter leurs mails via mutt.
 
 ---
 
-
-
 ## 2. Collecte des symptômes
 
-### Outil 1 – ip a
+### Outil 1 – `ip a`
 
 Machine : serveur mail
 
@@ -39,7 +37,7 @@ Résultat obtenu :
 
 Le serveur dispose bien d’une adresse IP configurée.
 
-### Outil 2 – ping
+### Outil 2 – `ping`
 
 Machine : poste directeur
 
@@ -51,7 +49,7 @@ Résultat obtenu :
 
 Le serveur mail répond correctement.
 
-### Outil 3 – netstat -nltp
+### Outil 3 – `netstat -nltp`
 
 Machine : serveur mail
 
@@ -64,7 +62,7 @@ Résultat obtenu :
 Postfix écoute bien sur le port 25.
 
 
-### Outil 4 – Envoi d’un mail avec mutt
+### Outil 4 – `Envoi d’un mail avec mutt`
 
 Machine : poste directeur
 
@@ -75,7 +73,7 @@ Résultat obtenu :
 
 L’envoi depuis le poste directeur fonctionne correctement.
 
-### Outil 5 – Logs Postfix
+### Outil 5 – `Logs Postfix`
 
 Machine : serveur mail
 
@@ -86,7 +84,7 @@ Résultat obtenu :
 
 Les mails envoyés sont bien traités et déposés dans les boîtes aux lettres locales.
 
-### Outil 6 – Wireshark
+### Outil 6 – `Wireshark`
 
 Machine : poste mail
 
@@ -97,7 +95,7 @@ Résultat obtenu :
 
 Le flux SMTP est correct et les paquets sont transmis sans erreur.
 
-### Outil 7 – mutt
+### Outil 7 – `mutt`
 
 Machine : poste mail
 
@@ -108,7 +106,7 @@ Résultat obtenu :
 
 Mutt fonctionne parfaitement sur le serveur et peut lire les mails présents dans /var/mail.
 
-### Outil 8 – ls -la ~/.muttrc  
+### Outil 8 – `ls -la ~/.muttrc` 
 
 Machine : poste mail
 
