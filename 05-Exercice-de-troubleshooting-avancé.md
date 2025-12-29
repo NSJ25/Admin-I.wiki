@@ -88,7 +88,7 @@ Résultat obtenu :
 
 Outil 5 : `Wireshark`
 
-Machine : poste client
+Machine : poste soa
 
 Observation :   
 <img width="1703" height="720" alt="image" src="https://github.com/user-attachments/assets/80a9e6dc-f126-4fc4-9126-24290dfa748a" />
