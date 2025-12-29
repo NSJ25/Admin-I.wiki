@@ -33,6 +33,7 @@ TP 3
 1. [Exercice 2 WEB](https://github.com/NSJ25/Admin-I/wiki/03-Exercice-2-Troubleshooting-WEB)
 1. [Exercice 1 MAIL](https://github.com/NSJ25/Admin-I/wiki/04-Exercice-1-Troubleshooting-MAIL)
 1. [Exercice 2 MAIL](https://github.com/NSJ25/Admin-I/wiki/04-Exercice-2-Troubleshooting-MAIL)
+1. [Exercice avancé](https://github.com/NSJ25/Admin-I/wiki/05-Exercice-de-troubleshooting-avanc%C3%A9)
 
 
 ### 💻 Systèmes d’Exploitation 2
