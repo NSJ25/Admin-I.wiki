@@ -30,7 +30,7 @@ Lors de l’envoi d’un message, une erreur SMTP est retournée et le message n
 
 ## 2. Collecte des symptômes
 
-### Outil 1 – ip a
+### Outil 1 – `ip a`
 
 Machine : serveur mail
 
@@ -41,7 +41,7 @@ Résultat obtenu :
 
 Le serveur dispose bien d’une adresse IP configurée.
 
-### Outil 2 – ping
+### Outil 2 – `ping`
 
 Machine : poste directeur
 
@@ -52,7 +52,7 @@ Résultat obtenu :
 
 Le serveur mail répond correctement.
 
-### Outil 3 – netstat -nltp
+### Outil 3 – `netstat -nltp`
 
 Machine : serveur mail
 
@@ -64,7 +64,7 @@ Résultat obtenu :
 Postfix écoute bien sur le port 25.
 
 
-### Outil 4 – Envoi d’un mail avec mutt
+### Outil 4 – `Envoi d’un mail avec mutt`
 
 Machine : poste directeur
 
@@ -78,7 +78,7 @@ Postfix ne reconnaît pas l’adresse comme un destinataire valide
 
 Déduction : le problème se situe au niveau du serveur SMTP lors de la phase de remise du message.
 
-### Outil 5 – Logs Postfix
+### Outil 5 – `Logs Postfix`
 
 Machine : serveur mail
 
@@ -115,7 +115,6 @@ Le paramètre mynetworks de Postfix est mal configuré.
 Dans /etc/postfix/main.cf, la plage réseau autorisée ne correspond pas au réseau réel des postes clients.
 
 <img width="546" height="202" alt="image" src="https://github.com/user-attachments/assets/7e328ac6-ed94-46c4-a479-388688792fed" />
-
 
 ---
 
