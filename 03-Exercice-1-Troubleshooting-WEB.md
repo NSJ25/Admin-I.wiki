@@ -19,12 +19,12 @@ L'entreprise Woodytoys vous contacte car son serveur web semble capricieux depui
 
 Depuis une machine client Ubuntu, ouvrir un terminal.
 
-Exécuter la commande : `links http://www.woodytoys.lab`    
+Exécuter la commande : `links http://www.woodytoys.lab`       
 <img width="570" height="251" alt="image" src="https://github.com/user-attachments/assets/992009e2-a2d0-43c3-a182-8eb42f3bc8ea" />
 
 La page www s’affiche correctement.
 
-Exécuter la commande : `links http://blog.woodytoys.lab`    
+Exécuter la commande : `links http://blog.woodytoys.lab`       
 <img width="534" height="244" alt="image" src="https://github.com/user-attachments/assets/71795987-db33-4b1b-961d-443055cd9852" />
 
 La page qui s’affiche est celle de www, au lieu de la page de blog.
@@ -47,7 +47,7 @@ Machine : serveur web www
 
 Objectif : vérifier que le serveur web dispose bien d’une adresse IP valide.
 
-Résultat obtenu :
+Résultat obtenu :   
 <img width="1144" height="315" alt="image" src="https://github.com/user-attachments/assets/50c97a0a-ab2d-4a34-accc-d472117dcba4" />
             
 Le serveur web possède l’adresse IP 192.168.0.4.
@@ -60,7 +60,7 @@ Commande : `ping www.woodytoys.lab`
 
 Résultat attendu : Réponses ICMP provenant du serveur web.
 
-Résultat obtenu :          
+Résultat obtenu :             
 <img width="847" height="223" alt="image" src="https://github.com/user-attachments/assets/3f2b5290-5e48-4768-bb0c-23ba37da1456" />
 
 ### Outil 3 : `netstat -nltp`
@@ -69,7 +69,7 @@ Machine : serveur web www
 
 Résultat attendu : Apache écoute sur 0.0.0.0:80
 
-Résultat obtenu :    
+Résultat obtenu :          
 <img width="1008" height="135" alt="Capture d&#39;écran 2025-12-29 112433" src="https://github.com/user-attachments/assets/a8eb32f1-619a-475b-906b-fc79d9325704" />
 
 * tcp6 → Apache écoute sur des sockets IPv6, mais en général ça permet aussi IPv4 grâce à la compatibilité ::: (équivalent de 0.0.0.0 pour IPv4).
@@ -78,11 +78,11 @@ Résultat obtenu :
 * LISTEN → le service est prêt à accepter des connexions.
 * PID 978/apache2 → le processus apache2 avec le PID 978 est celui qui écoute.
 
-Outil 5 : `Wireshark`
+Outil 4 : `Wireshark`
 
 Machine : serveur web www
 
-Observation :    
+Observation :        
 <img width="1840" height="847" alt="image" src="https://github.com/user-attachments/assets/9c86cc29-d7a7-4788-b36d-c2e5f8ee7e2c" />   
 
 * Toutes les requêtes HTTP (Links, auditeurs.labs, blog…) se font sur le port 80.
@@ -97,24 +97,24 @@ Observation :
 * Content-Type: text/html → le contenu est bien du HTML.
 * Cela signifie que localement, ou depuis une machine qui résout correctement www.woodytoys.lab et blog.woodytoys.lab, les sites fonctionnent.
 
-### Outil 6 : `tail -f /var/log/apache2/error.log`
+### Outil 5 : `tail -f /var/log/apache2/error.log`
 
 Machine : serveur web www
 
-Résultat obtenu :      
+Résultat obtenu :          
 <img width="1427" height="77" alt="image" src="https://github.com/user-attachments/assets/ab16d6ae-eb98-439e-938c-cc7c8d84dcd4" />
 
 * Apache démarre correctement
 * Aucune erreur fatale n’est signalée
 * La configuration est valide
 
-### Outil 7 : `apache2ctl -S`
+### Outil 6 : `apache2ctl -S`
 
 Machine : serveur web www
 
 Objectif : comprendre comment Apache va décider quel site servir quand une requête HTTP arrive.
 
-Résultat obtenu :
+Résultat obtenu :   
 <img width="1001" height="332" alt="Capture d&#39;écran 2025-12-29 120124" src="https://github.com/user-attachments/assets/8f5b0d3d-5cb5-445a-bd28-1928ecd75251" />
 
 * Le VirtualHost pour le blog est configuré pour 8000 :
