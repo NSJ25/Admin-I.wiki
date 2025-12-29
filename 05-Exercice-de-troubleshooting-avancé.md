@@ -176,7 +176,7 @@ Corriger l’enregistrement A de www.woodytoys.lab pour qu’il pointe vers 192.
 
 <img width="455" height="153" alt="image" src="https://github.com/user-attachments/assets/52bc2629-8c6c-4b8c-bddb-20b1ee88b126" />
 
-Recharger la configuration DNS
+Redémarrer le service DNS
 
 <img width="1621" height="731" alt="image" src="https://github.com/user-attachments/assets/81f4fe49-622f-4ca0-b9fb-828aac9dfe87" />
 
@@ -194,6 +194,8 @@ Définition globale du nom de serveur pour éviter l'avertissement AH00558 : Ser
 
 Redémarrer le service Apache
 
+<img width="778" height="158" alt="image" src="https://github.com/user-attachments/assets/2ccedf71-b6eb-40d6-9461-b00935bcef85" />
+
 ### DHCP
 
 Configurer correctement le serveur DHCP pour fournir le suffixe de domaine par défaut aux clients :
@@ -201,6 +203,10 @@ Configurer correctement le serveur DHCP pour fournir le suffixe de domaine par d
 <img width="519" height="167" alt="Capture d&#39;écran 2025-12-29 091848" src="https://github.com/user-attachments/assets/5ff8c21d-2257-4308-9a7f-a5b7689f5536" />
 
 <img width="514" height="169" alt="image" src="https://github.com/user-attachments/assets/82c47e92-2559-4f15-9156-9df5cda3d30b" />
+
+Redémarrer le service DHCP
+
+<img width="292" height="98" alt="image" src="https://github.com/user-attachments/assets/1f87f3b7-4291-4cd7-82b4-c67d1f09f3a4" />
 
 ### Résultats 
 
