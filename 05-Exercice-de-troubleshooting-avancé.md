@@ -27,11 +27,11 @@ Résultat obtenu :
 
 Le serveur web possède l’adresse IP 192.168.0.4.
 
-### Outil 2 : ping
+### Outil 2 : `ping`
 
 Machine : poste du directeur
 
-Commande : `ping www.woodytoys.lab`
+Commande : `ping www.woodytoys.lab` et `ping www`
 
 Résultat attendu : Réponses ICMP provenant du serveur web.
 
@@ -44,7 +44,13 @@ Résultat obtenu :
 * La résolution DNS retourne l’adresse 192.168.0.7 Or, le serveur web réel est 192.168.0.4. 
 * La machine 192.168.0.7 n’est pas joignable
 
-### Outil 3 : netstat -nltp
+<img width="378" height="108" alt="Capture d&#39;écran 2025-12-29 092029" src="https://github.com/user-attachments/assets/5ff51e33-0de3-43ac-9558-82b4d571410f" />
+
+`ping: www: Name or service not known`
+
+le client n’arrive pas à compléter le nom de domaine automatiquement. Cela indique que le suffixe de domaine fourni par le DHCP n’était pas correct ou absent.
+
+### Outil 3 : `netstat -nltp`
 
 Machine : serveur web www
 
@@ -58,11 +64,11 @@ Apache écoute uniquement sur 127.0.0.1:80
 Apache a été volontairement limité à l’interface loopback
 
 
-### Outil 4 : dig
+### Outil 4 : `dig`
 
 Machine : poste du directeur
 
-Commande : `dig www.woodytoys.lab`
+Commande : `dig www.woodytoys.lab` et `dig www`
 
 Résultat obtenu :    
 <img width="716" height="474" alt="image" src="https://github.com/user-attachments/assets/08729eab-5411-4802-9c3f-e95828af8e9d" />
@@ -74,8 +80,13 @@ Résultat obtenu :
 * La résolution DNS est incorrecte
 * La preuve est technique et irréfutable
 
+<img width="1339" height="485" alt="image" src="https://github.com/user-attachments/assets/55f559b1-45a3-437d-8b25-91fb75dad3bd" />
 
-Outil 5 : Wireshark
+* Le client a envoyé la requête DNS pour www sans suffixe de domaine complet.
+* Le serveur résolveur a renvoyé NXDOMAIN, car il ne trouve pas de correspondance pour www. à la racine du DNS.
+* La section AUTHORITY montre que la requête a été renvoyée par le serveur racine, confirmant que le client n’avait pas reçu de suffixe de domaine correct via DHCP.
+
+Outil 5 : `Wireshark`
 
 Machine : poste client
 
@@ -88,7 +99,7 @@ Observation :
 * La mauvaise adresse IP est fournie directement par le serveur faisant autorité
 * Le résolveur n’est pas responsable
 
-### Outil 6 : tail -f /var/log/apache2/error.log
+### Outil 6 : `tail -f /var/log/apache2/error.log`
 
 Machine : serveur web www
 
@@ -99,8 +110,7 @@ Résultat obtenu :
 * Aucune erreur fatale n’est signalée
 * La configuration est valide
 
-
-### Outil 6 : apache2ctl -S
+### Outil 7 : `apache2ctl -S`
 
 Machine : serveur web www
 
@@ -112,6 +122,17 @@ Résultat obtenu :
 L’avertissement AH00558 apparaît parce qu’Apache ne sait pas quel nom utiliser comme nom de serveur principal (fully qualified domain name, FQDN).
 
 Tant que ServerName n’est pas défini globalement ou dans le VirtualHost, Apache utilise 127.0.1.1 par défaut.
+
+### Outil 8 : `cat /etc/resolv.conf`
+
+Machine : Sur un poste client
+
+Objectif : Vérifier que le client applique le suffixe DNS 
+
+Résultat obtenu :
+<img width="455" height="67" alt="image" src="https://github.com/user-attachments/assets/3d298bfa-744f-4fc3-83da-07856d3795a6" />
+
+Ça confirme exactement ce qu’on suspectait : le client utilise actuellement woodytoys.tab comme suffixe DNS.
 
 ---
 
@@ -132,6 +153,14 @@ Apache est configuré pour écouter uniquement sur l’interface loopback (127.0
 L’accès réseau est donc impossible même avec une IP correcte
 
 L’absence de la ligne ServerName dans Apache
+
+### Erreur de configuration DHCP
+
+le problème initial provenait probablement du serveur DHCP, qui distribuait un suffixe de domaine incorrect (option domain-name) aux clients.
+
+Conséquence : les clients ne complétaient pas automatiquement www en www.woodytoys.lab, provoquant des erreurs de type name not known.
+
+Si ce suffixe de domaine n’est pas correct ou absent, quand on tapes ping www ou links http://www, la machine ne sait pas compléter le nom de domaine. Elle ne cherche pas www.woodytoys.lab, mais juste www. Donc la résolution échoue ou passe par des résolveurs externes qui ne connaissent pas ce domaine interne.
 
 Ces trois erreurs combinées expliquent l’impossibilité d’accéder au site web via http://www.
 
@@ -155,42 +184,25 @@ Modifier la directive Listen afin qu’Apache écoute sur 0.0.0.0:80
 
 Définition globale du nom de serveur pour éviter l'avertissement AH00558 : ServerName www.woodytoys.lab
 
-<img width="328" height="238" alt="Capture d&#39;écran 2025-12-28 212630" src="https://github.com/user-attachments/assets/94eba959-04f1-400f-b696-80d7bc4b7de6" />
+<img width="328" height="238" alt="Capture d&#39;écran 2025-12-28 212630" src="https://github.com/user-attachments/assets/94eba959-04f1-400f-b696-80d7bc4b7de6" />     
 
-<img width="452" height="203" alt="image" src="https://github.com/user-attachments/assets/b2800bfe-2be0-4a46-9ef7-bc7a141df024" />
+<img width="452" height="203" alt="image" src="https://github.com/user-attachments/assets/b2800bfe-2be0-4a46-9ef7-bc7a141df024" />      
 
-<img width="848" height="650" alt="Capture d&#39;écran 2025-12-28 215459" src="https://github.com/user-attachments/assets/1a5d1049-b812-422b-827c-2e7c958b0a12" />
+<img width="498" height="72" alt="image" src="https://github.com/user-attachments/assets/8e4ca8a0-6946-43ae-9ab0-ec15606f3f29" />
 
 Redémarrer le service Apache
 
----
+### DHCP
 
+Configurer correctement le serveur DHCP pour fournir le suffixe de domaine par défaut aux clients :
 
+<img width="519" height="167" alt="Capture d&#39;écran 2025-12-29 091848" src="https://github.com/user-attachments/assets/5ff8c21d-2257-4308-9a7f-a5b7689f5536" />
 
+<img width="514" height="169" alt="image" src="https://github.com/user-attachments/assets/82c47e92-2559-4f15-9156-9df5cda3d30b" />
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+### Résultats 
 
 <img width="807" height="590" alt="image" src="https://github.com/user-attachments/assets/45b9dafd-8f93-4574-b048-adbaa37c5b3b" />
 
+<img width="926" height="605" alt="image" src="https://github.com/user-attachments/assets/9e4a002f-2219-4b10-8619-e3bb6761f574" />
 
-<img width="642" height="116" alt="image" src="https://github.com/user-attachments/assets/e4b070fd-35d0-4821-aaa4-67317fafddaa" />
