@@ -21,9 +21,9 @@ Récemment, le stagiaire a été renvoyé suite à une accumulation d'erreurs.  
 
 | Type de serveur       | Outils / Logiciels utilisés |
 |-----------------------|-----------------------------|
-| Serveurs DHCP         | DHCP (dhcpd)                |
-| Serveurs résolveurs   | BIND                        |
-| Serveurs SORA         | BIND                        |
+| Serveurs dhcp         | DHCP (dhcpd)                |
+| Serveurs résolver     | BIND                        |
+| Serveurs soa          | BIND                        |
 | Serveurs Web          | Apache                      |
 
 ---
