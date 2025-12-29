@@ -12,6 +12,20 @@ Le directeur a l'habitude d'accéder au site web interne de l'entreprise en tapa
 
 Récemment, le stagiaire a été renvoyé suite à une accumulation d'erreurs.  Il semblerait qu'il soit parti fâché, en laissant quelques "surprises" dans les configurations.
 
+### Environnement
+
+* Système d’exploitation des serveurs : Ubuntu Server  
+* Système d’exploitation des clients : Ubuntu Desktop  
+
+### Serveurs et outils utilisés
+
+| Type de serveur       | Outils / Logiciels utilisés |
+|-----------------------|-----------------------------|
+| Serveurs DHCP         | DHCP (dhcpd)                |
+| Serveurs résolveurs   | BIND                        |
+| Serveurs SORA         | BIND                        |
+| Serveurs Web          | Apache                      |
+
 ---
 
 ## 2. Collecte des symptômes
