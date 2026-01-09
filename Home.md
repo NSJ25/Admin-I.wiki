@@ -15,13 +15,30 @@ Classe / Année : 2ᵉ année Informatique
 Parcours : Bachelier en Technologies de l'informatique 
 
 ## 🗂 Table des matières
+
 ### 🖥️ Administration Système et Réseau 1
 
-TP 1 
+TP 01 : Outils Linux
 
-TP 2 
+TP 02 : Découverte de Wireshark
 
-TP 3 
+TP 03 : Découverte de TCP
+
+TP 04 : TCP (suite) et UDP
+
+TP 05 : Découverte DHCP et DNS
+
+TP 06 : Configuration du DHCP et de la résolution DNS dans GNS3
+
+TP 07 : Configuration d'une zone DNS interne
+
+TP 08 : Découverte d'HTTP et d'Apache
+
+TP 09 : Configuration d'Apache
+
+TP 10 : Configuration d'un serveur mail en SMTP
+
+TP 11 : Configuration d'un serveur POP/IMAP Dovecot
 
 ### 🔍 Tests de troubleshooting
 1. [Exercice 1 DHCP](https://github.com/NSJ25/Admin-I/wiki/01-Exercice-1-Troubleshooting-DHCP)
@@ -38,13 +55,19 @@ TP 3
 
 ### 💻 Systèmes d’Exploitation 2
 
-TP 1 
+Laboratoire - semaine(s) 01-02 : Installation Windows 11
 
-TP 2 
+Laboratoire - semaine(s) 03-04 : Fonctionnement de Windows
 
-TP 3  
+Laboratoire - semaine(s) 05-06 : Bases de la sécurité
+
+Laboratoire - semaine(s) 07-08 : Gestion Users PowerShell & Tache planifiée
+
+Laboratoire - semaine(s) 09-10 : GPO (Group Policy Object) & AD DS (Active Directory Domain Services)
 
 ### 📝 Devoir
+
+Devoir Laboratoire - semaine(s) 03-04 : Fonctionnement de Windows
 
 ## 🔧 Objectifs du repository
 
