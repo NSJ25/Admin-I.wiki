@@ -84,7 +84,7 @@ Le resolver ne répond pas correctement lorsqu’on lui demande la résolution i
 Analyse / déduction :  
 Les requêtes dig envoyées directement vers le SOA fonctionnent correctement. Cela confirme que le problème ne provient pas du serveur SOA ni des fichiers de zone. Le problème semble venir de la configuration du forwarding ou de la connaissance de la zone sur le resolver.
 
-Outil  : `Wireshark`
+### Outil  : `Wireshark`
 
 Machine : serveurs resolver & soa
 
