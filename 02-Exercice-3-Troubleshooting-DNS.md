@@ -103,7 +103,7 @@ Le resolver interroge les serveurs root au lieu du SOA.
 Analyse / déduction :
 Le résolveur interroge les serveurs root pour résoudre le domaine woodytoys.lab, ce qui signifie qu’il ne connaît pas cette zone. Un résolveur DNS ne contacte un serveur root que lorsqu’il ne possède aucune information sur le domaine demandé.
 
-Outil 5 : `nslookup` 
+### Outil 5 : `nslookup` 
 
 Machine : Client direction.
 
