@@ -54,7 +54,7 @@ La machine SOA écoute sur le port 53
 
 ### Outil 4 : `dig`
 
-Machine : Client Linux.
+Machine : Client direction.
 
 Commandes :
   
