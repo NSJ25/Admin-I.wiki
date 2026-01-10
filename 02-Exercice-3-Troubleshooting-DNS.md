@@ -24,7 +24,7 @@ Le client possède l’adresse IP 192.168.0.10
 
 ### Outil 2 : `ping`
 
-Machine : poste du directeur
+Machine : client direction
 
 Commande : `ping` 
 
